@@ -1,7 +1,7 @@
 round1_train/
-round1_fashionAI_attributes_test_a/
+data/round1_fashionAI_attributes_test_a/
 round1_fashionAI_attributes_test_b/
-Saved/
+saved/
 
 eval.zip
 round1_fashionAI_attributes_test_a.tar
