@@ -1,0 +1,245 @@
+{
+    "device": "cuda",
+    "models": {
+        "ResNet18_NoHeatmap": {
+            "model_info": {
+                "model_path": "/root/autodl-tmp/saved/multitask_attention_model/best_ResNet18_NoHeatmap.pth",
+                "model_type": "resnet18"
+            },
+            "single_image_inference": {
+                "mean_time": 2.5669455528259277,
+                "std_time": 0.4493635449142085,
+                "min_time": 2.1364688873291016,
+                "max_time": 3.733396530151367,
+                "p95_time": 3.3429384231567383,
+                "p99_time": 3.512232303619386,
+                "throughput": 389.5680603350191
+            },
+            "batch_inference": [
+                {
+                    "batch_size": 1,
+                    "mean_time_ms": 2.3806381225585938,
+                    "time_per_image_ms": 2.3806381225585938,
+                    "throughput": 420.0554424984377
+                },
+                {
+                    "batch_size": 4,
+                    "mean_time_ms": 2.87473201751709,
+                    "time_per_image_ms": 0.7186830043792725,
+                    "throughput": 1391.434045200083
+                },
+                {
+                    "batch_size": 8,
+                    "mean_time_ms": 2.5389814376831055,
+                    "time_per_image_ms": 0.3173726797103882,
+                    "throughput": 3150.869825696809
+                },
+                {
+                    "batch_size": 16,
+                    "mean_time_ms": 4.429235458374023,
+                    "time_per_image_ms": 0.27682721614837646,
+                    "throughput": 3612.361580315176
+                },
+                {
+                    "batch_size": 32,
+                    "mean_time_ms": 8.150506019592285,
+                    "time_per_image_ms": 0.2547033131122589,
+                    "throughput": 3926.1366009764315
+                }
+            ],
+            "optimal_batch_size": 32
+        },
+        "ResNet18_Heatmap_Combined": {
+            "model_info": {
+                "model_path": "/root/autodl-tmp/saved/multitask_attention_model/best_ResNet18_Heatmap_Combined.pth",
+                "model_type": "resnet18"
+            },
+            "single_image_inference": {
+                "mean_time": 2.380850315093994,
+                "std_time": 0.24471409205059397,
+                "min_time": 2.1355152130126953,
+                "max_time": 3.6950111389160156,
+                "p95_time": 2.7174472808837886,
+                "p99_time": 3.5748696327209477,
+                "throughput": 420.0180051892598
+            },
+            "batch_inference": [
+                {
+                    "batch_size": 1,
+                    "mean_time_ms": 2.326235771179199,
+                    "time_per_image_ms": 2.326235771179199,
+                    "throughput": 429.87903994490074
+                },
+                {
+                    "batch_size": 4,
+                    "mean_time_ms": 2.32820987701416,
+                    "time_per_image_ms": 0.58205246925354,
+                    "throughput": 1718.0581697084142
+                },
+                {
+                    "batch_size": 8,
+                    "mean_time_ms": 2.4081897735595703,
+                    "time_per_image_ms": 0.3010237216949463,
+                    "throughput": 3321.997330872773
+                },
+                {
+                    "batch_size": 16,
+                    "mean_time_ms": 4.467306137084961,
+                    "time_per_image_ms": 0.27920663356781006,
+                    "throughput": 3581.57679572872
+                },
+                {
+                    "batch_size": 32,
+                    "mean_time_ms": 8.280653953552246,
+                    "time_per_image_ms": 0.2587704360485077,
+                    "throughput": 3864.4290873032555
+                }
+            ],
+            "optimal_batch_size": 32
+        },
+        "ResNet18_Heatmap_RGB": {
+            "model_info": {
+                "model_path": "/root/autodl-tmp/saved/multitask_attention_model/best_ResNet18_Heatmap_RGB.pth",
+                "model_type": "resnet18"
+            },
+            "single_image_inference": {
+                "mean_time": 2.41300106048584,
+                "std_time": 0.6326546833557687,
+                "min_time": 2.140045166015625,
+                "max_time": 8.31913948059082,
+                "p95_time": 2.852261066436767,
+                "p99_time": 3.493652343750025,
+                "throughput": 414.4216993417555
+            },
+            "batch_inference": [
+                {
+                    "batch_size": 1,
+                    "mean_time_ms": 2.3063230514526367,
+                    "time_per_image_ms": 2.3063230514526367,
+                    "throughput": 433.59060187606866
+                },
+                {
+                    "batch_size": 4,
+                    "mean_time_ms": 2.4074316024780273,
+                    "time_per_image_ms": 0.6018579006195068,
+                    "throughput": 1661.5217628125774
+                },
+                {
+                    "batch_size": 8,
+                    "mean_time_ms": 2.4631166458129883,
+                    "time_per_image_ms": 0.30788958072662354,
+                    "throughput": 3247.9176386546974
+                },
+                {
+                    "batch_size": 16,
+                    "mean_time_ms": 4.476785659790039,
+                    "time_per_image_ms": 0.27979910373687744,
+                    "throughput": 3573.992863609735
+                },
+                {
+                    "batch_size": 32,
+                    "mean_time_ms": 8.33972454071045,
+                    "time_per_image_ms": 0.26061639189720154,
+                    "throughput": 3837.057188614765
+                }
+            ],
+            "optimal_batch_size": 32
+        },
+        "RegNetY8GF_NoHeatmap": {
+            "model_info": {
+                "model_path": "/root/autodl-tmp/saved/multitask_attention_model/best_RegNetY8GF_NoHeatmap.pth",
+                "model_type": "regnet"
+            },
+            "single_image_inference": {
+                "mean_time": 9.777674674987793,
+                "std_time": 1.5825586474241875,
+                "min_time": 8.73875617980957,
+                "max_time": 17.885208129882812,
+                "p95_time": 12.927448749542235,
+                "p99_time": 17.526671886444095,
+                "throughput": 102.27380570945908
+            },
+            "batch_inference": [
+                {
+                    "batch_size": 1,
+                    "mean_time_ms": 9.582414627075195,
+                    "time_per_image_ms": 9.582414627075195,
+                    "throughput": 104.35783035045169
+                },
+                {
+                    "batch_size": 4,
+                    "mean_time_ms": 15.188312530517578,
+                    "time_per_image_ms": 3.7970781326293945,
+                    "throughput": 263.3603958282316
+                },
+                {
+                    "batch_size": 8,
+                    "mean_time_ms": 23.11476230621338,
+                    "time_per_image_ms": 2.8893452882766724,
+                    "throughput": 346.0991678832689
+                },
+                {
+                    "batch_size": 16,
+                    "mean_time_ms": 43.80318641662598,
+                    "time_per_image_ms": 2.7376991510391235,
+                    "throughput": 365.2702305220203
+                },
+                {
+                    "batch_size": 32,
+                    "mean_time_ms": 50.616068840026855,
+                    "time_per_image_ms": 1.5817521512508392,
+                    "throughput": 632.210298692628
+                }
+            ],
+            "optimal_batch_size": 32
+        },
+        "RegNetY8GF_Heatmap_Combined": {
+            "model_info": {
+                "model_path": "/root/autodl-tmp/saved/multitask_attention_model/best_RegNetY8GF_Heatmap_Combined.pth",
+                "model_type": "regnet"
+            },
+            "single_image_inference": {
+                "mean_time": 9.436752796173096,
+                "std_time": 0.6489583498586554,
+                "min_time": 8.838176727294922,
+                "max_time": 12.007951736450195,
+                "p95_time": 11.137056350708008,
+                "p99_time": 11.617786884307863,
+                "throughput": 105.96865485398027
+            },
+            "batch_inference": [
+                {
+                    "batch_size": 1,
+                    "mean_time_ms": 9.466137886047363,
+                    "time_per_image_ms": 9.466137886047363,
+                    "throughput": 105.63970354519687
+                },
+                {
+                    "batch_size": 4,
+                    "mean_time_ms": 15.370712280273438,
+                    "time_per_image_ms": 3.8426780700683594,
+                    "throughput": 260.2351749914378
+                },
+                {
+                    "batch_size": 8,
+                    "mean_time_ms": 23.392105102539062,
+                    "time_per_image_ms": 2.924013137817383,
+                    "throughput": 341.9957274017058
+                },
+                {
+                    "batch_size": 16,
+                    "mean_time_ms": 43.832173347473145,
+                    "time_per_image_ms": 2.7395108342170715,
+                    "throughput": 365.0286713634375
+                },
+                {
+                    "batch_size": 32,
+                    "mean_time_ms": 50.705223083496094,
+                    "time_per_image_ms": 1.584538221359253,
+                    "throughput": 631.0986926791688
+                }
+            ],
+            "optimal_batch_size": 32
+        }
+    }
+}
