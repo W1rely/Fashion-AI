@@ -137,12 +137,46 @@ class FashionPredictor:
     def __init__(self, model_path, device='cpu'):
         self.device = torch.device(device)
         self.model = MultiTaskResNetWithAttention(TASK_CONFIG).to(self.device)
+        self.model_loaded = False
         
         if os.path.exists(model_path):
-            self.model.load_state_dict(torch.load(model_path, map_location=self.device))
+            # Load checkpoint robustly: support raw state_dict or dict with 'state_dict'/'model_state_dict'
+            ckpt = torch.load(model_path, map_location=self.device)
+            if isinstance(ckpt, dict) and ('state_dict' in ckpt or 'model_state_dict' in ckpt):
+                sd = ckpt.get('state_dict', ckpt.get('model_state_dict'))
+            else:
+                sd = ckpt
+
+            # If keys were saved with a "module." prefix (DataParallel), strip it
+            new_sd = {}
+            for k, v in sd.items():
+                new_k = k
+                if new_k.startswith('module.'):
+                    new_k = new_k[len('module.'):]
+                new_sd[new_k] = v
+
+            # Try loading; allow missing/unexpected keys so UI doesn't crash when switching compatible models
+            try:
+                load_res = self.model.load_state_dict(new_sd, strict=False)
+            except RuntimeError:
+                # If sizes mismatch for some keys, filter to matching shapes and try again
+                model_sd = self.model.state_dict()
+                filtered = {k: v for k, v in new_sd.items() if k in model_sd and model_sd[k].size() == v.size()}
+                load_res = self.model.load_state_dict(filtered, strict=False)
+
+            # Optionally log missing/unexpected keys to help debugging
+            try:
+                missing = getattr(load_res, 'missing_keys', None)
+                unexpected = getattr(load_res, 'unexpected_keys', None)
+                if missing:
+                    print(f"模型加载警告 - 缺失键: {missing}")
+                if unexpected:
+                    print(f"模型加载警告 - 多余键: {unexpected}")
+            except Exception:
+                pass
+
             self.model.eval()
-        else:
-            raise FileNotFoundError(f"模型文件不存在: {model_path}")
+            self.model_loaded = True
         
         self.transform = transforms.Compose([
             transforms.Resize((224, 224)),
@@ -152,6 +186,9 @@ class FashionPredictor:
 
     def predict(self, image_path):
         """单张图像推理"""
+        if not self.model_loaded:
+            raise RuntimeError("模型未加载，请先加载模型文件")
+        
         try:
             image = Image.open(image_path).convert('RGB')
             image_tensor = self.transform(image).unsqueeze(0).to(self.device)
@@ -235,9 +272,11 @@ class FashionAIApp:
         
         try:
             self.predictor = FashionPredictor(self.model_path, device=device)
+            if not self.predictor.model_loaded:
+                messagebox.showwarning("模型未加载", f"默认模型文件不存在:\n{self.model_path}\n\n请使用'更换模型'按钮加载模型文件后再进行预测。")
         except Exception as e:
-            messagebox.showerror("模型加载失败", f"无法加载模型: {str(e)}")
-            self.root.destroy()
+            messagebox.showerror("初始化失败", f"模型初始化错误: {str(e)}")
+            self.predictor = None
 
     def create_gui(self):
         """创建 GUI 界面"""
@@ -326,6 +365,10 @@ class FashionAIApp:
         
         if not os.path.exists(file_path):
             messagebox.showerror("错误", "文件不存在！")
+            return
+        
+        if not self.predictor or not self.predictor.model_loaded:
+            messagebox.showerror("错误", "模型未加载！请先使用'更换模型'按钮加载模型文件。")
             return
         
         # 在后台线程中执行预测，避免冻结 GUI
@@ -504,6 +547,10 @@ class FashionAIApp:
         """批量预测"""
         if not self.batch_files:
             messagebox.showwarning("警告", "请先选择图像文件！")
+            return
+        
+        if not self.predictor or not self.predictor.model_loaded:
+            messagebox.showerror("错误", "模型未加载！请先使用'更换模型'按钮加载模型文件。")
             return
         
         file_path = self.batch_files[self.current_batch_index]
