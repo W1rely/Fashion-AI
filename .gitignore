@@ -17,6 +17,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+venv_pack/
 venv/
 .venv/
 env/
@@ -27,3 +28,6 @@ env/
 .DS_Store
 
 heatmap.zip
+build/
+dist/
+*.spec
